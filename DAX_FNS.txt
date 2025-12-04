@@ -1,0 +1,63 @@
+Explicit measures
+Basic measures
+shipments -> new measure
+Total Amount = sum(shipments[Amount])    measure tools->  format -> currency    decimal auto -> 0
+select table -> products, total amount
+shipment count = countrows(shipments)  format -> ,
+Total Boxes = sum(shipments[Boxes])
+composite measures (can't form composite measures using implicit measures)
+Boxes per shipment = [Total Boxes]/[shipment count]
+Amount per Shipment = DIVIDE([Total Amount],[shipment count])
+
+calculate() measure
+Barr Amount = calculate([Total Amount],people[Sales_person]="Barr Faughny")
+Barr Amount pct = DIVIDE([Barr Amount],[Total Amount])   format->select percentage(in Measure Tools)
+Barr Bar Amount = CALCULATE([Total Amount],FILTER(people,people[Sales_person] = "Barr Faughny"),
+    FILTER(products,products[Category] = "Bars"))
+
+in()      
+Total Amount (my team v1) = 
+CALCULATE([Total Amount],
+people[Sales_person] = "Barr Faughny" ||
+people[Sales_person] = "Baverie Moffet" ||
+people[Sales_person] = "Ches Bonnell" ||
+people[Sales_person] = "Husien Augar")
+
+Total Amount (my team v2) = 
+CALCULATE([Total Amount],
+people[Sales_person] in { "Barr Faughny" ,"Baverie Moffet" ,  "Ches Bonnell" ,
+ "Husien Augar"})
+
+Sales target = 45000000              Format->Currency
+
+if()
+Test Comparison v1 = IF([Total Amount]>[Sales target],"Yes","No")
+
+
+
+date functions
+date = DATE(2024,11,28)
+
+create table from modeling tab
+Date = calendar(date(2024,1,1),date(2024,1,15))
+Returns a table with a single column named "Date" that contains a contiguous set of dates.
+AutoCalendar = CALENDARAUTO()      (This  also a table create in Modelling tab-> New table)
+AutoCalendar2=calendarauto([fiscalyearEndMonth])      returns a date with one column of dates calculated from the model automatically (write a number from 1 to 12)
+
+now = now()
+returns the current date and time in datetime format
+today = today()
+returns the current date
+
+new column
+year = YEAR(shipments[Shipdate])
+month = MONTH(shipments[Shipdate])
+Day = Day(shipments[Shipdate])
+qtr = quarter(shipments[Shipdate])
+week day = WEEKDAY(shipments[Shipdate])
+week number = WEEKNUM(shipments[Shipdate])
+week name = FORMAT(shipments[Shipdate],"ddd")
+week name = FORMAT(shipments[Shipdate],"dddd")
+sales = shipments[Boxes] * RELATED(products[Price_per_box])
+
+

@@ -1,13 +1,15 @@
 #include<stdio.h>
 int main()
 {
-	int a[10],i,n,sum=0;
-	printf("enter n value:");
+	int a[10],n,i,pos,nv;
 	scanf("%d",&n);
 	for(i=0;i<n;i++)
 	scanf("%d",&a[i]);
+	scanf("%d",&pos);
+	scanf("%d",&nv); 
+	a[pos]=nv;
 	for(i=0;i<n;i++)
-	sum+=a[i];
-	printf("%d",sum);
-	return 0;
+	printf("%d\t",a[i]);
+	
+return 0;
 }

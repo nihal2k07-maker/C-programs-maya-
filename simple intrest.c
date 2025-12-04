@@ -1,9 +1,16 @@
 #include<stdio.h>
 int main()
 {
-	int p,t,r,s;
-	scanf("%d%d%d",&p,&t,&r);
-	s=p*t*r/100;
-	printf("simple intrest:%d",s);
-return 0;
+	int pa,t,r,i;
+	printf("Enter principal amount:");
+	scanf("%d",pa);
+	printf("Enter time in years:");
+	scanf("%d",t);
+	printf("Enter rate of intrest per anum :");
+	scanf("%d",r);
+	i=(pa*t*r)/100;
+	printf("\n intrest is Rs. %d for %d years is Rs.%d",pa,t,i);
+	printf("\n");
+	
 }
+
